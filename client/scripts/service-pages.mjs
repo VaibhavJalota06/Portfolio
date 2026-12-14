@@ -83,6 +83,26 @@ const services = [
   },
 ];
 
+// Real sample edits, reused from the post-production portfolio.
+const SAMPLES = {
+  drs: ['drs', 'DRS Homeopathy', 'AI brand reel · 56s'],
+  renova: ['renova', 'Renova Clinic', 'AI brand reel · 15s'],
+  jewellery: ['jewellery', 'Jewellery Showroom', 'AI avatar reel · 30s'],
+  bts: ['bts', 'Behind the Edit', 'Studio BTS · 66s'],
+};
+const PAGE_SAMPLES = {
+  'reels-video-editing-delhi': ['drs', 'renova', 'jewellery', 'bts'],
+  'ai-videos': ['drs', 'renova', 'jewellery'],
+};
+const sampleSection = (slug) => (PAGE_SAMPLES[slug] ? `
+      <section class="py-10 border-t border-[#23232c]">
+        <h2 class="cf-display text-2xl sm:text-3xl font-bold">Sample work</h2>
+        <ul class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4">
+          ${PAGE_SAMPLES[slug].map((k) => { const [file, name, type] = SAMPLES[k]; return `<li><video controls playsinline preload="none" poster="/post-production/images/video/${file}.jpg" src="/post-production/video/${file}.mp4" class="w-full rounded-xl border border-[#23232c] bg-black" style="aspect-ratio:9/16;object-fit:cover" aria-label="${esc(name)}"></video><p class="mt-2 font-semibold">${esc(name)}</p><p class="text-sm text-[#a9a9b6]">${esc(type)}</p></li>`; }).join('\n          ')}
+        </ul>
+      </section>
+` : '');
+
 // Menu links (same as the homepage menu bar). Homepage sections use /#id so they work from any page.
 const NAV = [['Work', '/#work'], ['Services', '/#services'], ['Post-Production', '/post-production/'], ['Process', '/#process'], ['About', '/#about'], ['Apps', '/apps/'], ['Guides', '/guides'], ['FAQ', '/#faq']];
 
@@ -218,6 +238,7 @@ const servicePage = (s) => {
         <p class="mt-4 text-sm text-[#a9a9b6]">Tell us what you need on WhatsApp. We’ll discuss your goals and share a tailored quote.</p>
       </section>
 
+${sampleSection(s.slug)}
       <section class="py-10 border-t border-[#23232c]">
         <h2 class="cf-display text-2xl sm:text-3xl font-bold">What’s included</h2>
         <ul class="mt-6 grid sm:grid-cols-2 gap-3">

@@ -40,6 +40,16 @@
     body.intro-locked .site-back{opacity:0;pointer-events:none}
   </style>
 
+  <!-- Enquiry button and links to the service pages -->
+  <a href="https://wa.me/919217584204?text=Hi%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." class="site-wa" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+  <style>
+    .site-wa{position:fixed;right:14px;top:14px;z-index:9000;font:700 13px/1 "Space Mono",monospace;color:#fff;background:#e10600;padding:14px 18px;border-radius:99px;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+    .site-wa:hover,.site-wa:focus-visible{background:#c00500}
+    body.intro-locked .site-wa{opacity:0;pointer-events:none}
+    .site-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;padding:24px 16px 40px;font:700 12px/1.6 "Space Mono",monospace}
+    .site-links a{color:inherit}
+  </style>
+
   <!-- Film Grain Overlay -->
   <div class="film-grain" aria-hidden="true"></div>
 
@@ -149,6 +159,13 @@
 
   <!-- Main Application Content -->
   <main id="app"></main>
+  <nav class="site-links" aria-label="Services">
+    <a href="/reels-video-editing-delhi">Reels &amp; video editing</a>
+    <a href="/ai-videos">AI videos</a>
+    <a href="/graphic-design">Graphic design</a>
+    <a href="/instagram-page-management">Instagram page management</a>
+    <a href="/website-design">Website design</a>
+  </nav>
 
   <script src="content.js?v=6"></script>
   <script src="main.js?v=8"></script>
